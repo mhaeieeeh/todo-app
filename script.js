@@ -1,4 +1,4 @@
-let app=[]
+let app= JSON.parse(localStorage.getItem('item'))||[]
 function show() {
             let userinput = document.getElementById('input').value
             let displayarea = document.getElementById('display')
@@ -7,12 +7,21 @@ function show() {
             }else{
                 app.push(userinput)
                 displayarea.innerHTML=''
+        localStorage.setItem('item',JSON.stringify(app)) 
                 // for( let i=0;i<app.length;i++){
                 //     displayarea.innerHTML +=` <p> ${i+1}. ${app[i]} </p>`
                 //     document.getElementById('input').value=''
             displayitems()
                 // }
             }
+            // let check=confirm('are you sure you wan trabaye')
+            //  if(check){
+            //     app.splice(i,1)
+            //     displayitems()
+            // }
+            // else{
+            //     displayitems()
+            // }
         }
 
 
@@ -22,15 +31,17 @@ function show() {
               if(userinput=''){
                 alert('there is nothing to delete')
             }else{
-                app.pop(userinput)
+                app.pop()
                 displayarea.innerHTML=''
+                localStorage.setItem('item',JSON.stringify(app)) 
                 // for( let i=0;i<app.length;i++){
                 //     displayarea.innerHTML +=` <p> ${i+1}. ${app[i]} </p>`
                 //     document.getElementById('input').value=''
                 // }
                 displayitems()
             }
-             if(check=confirm){
+            let check=confirm('are you sure you wan trabaye')
+             if(check){
                 app.splice(i,1)
                 displayitems()
             }
@@ -47,17 +58,18 @@ function show() {
                 alert('there is nothing to delete')
             }else{
                 // app.pop(userinput)
-                // app.splice(0,app.length)
-                app=[]
+                app.splice(0,app.length)
+                // app=[]
 
-                displayarea.innerHTML=''
+                // displayarea.innerHTML=''
                 // for( let i=0;i<app.length;i++){
                 //     displayarea.innerHTML +=` <p> ${i+1}. ${app[i]} </p>`
                 //     document.getElementById('input').value=''
                 // }
                 displayitems()
             }
-             if(check=confirm){
+            let check=confirm('are you sure you wan trabaye')
+             if(check){
                 app.splice(i,1)
                 displayitems()
             }
@@ -69,6 +81,7 @@ function show() {
         function displayitems(){
             //   let userinput = document.getElementById('input').value
             let displayarea = document.getElementById('display')
+            displayarea.innerHTML=''
              for( let i=0;i<app.length;i++){
                  displayarea.innerHTML +=` <p> ${i+1}. ${app[i]} </p> 
                  <button onclick="removeitems(${i})" type="button" class="btn btn-primary">delete item</button`
@@ -78,9 +91,11 @@ function show() {
 
         function removeitems(i){
             let check=confirm('are you sure you wan trabaye')
-            if(check=confirm){
+            if(check){
                 app.splice(i,1)
                 displayitems()
+        localStorage.setItem('item',JSON.stringify(app)) 
+
             }
             else{
                 displayitems()
